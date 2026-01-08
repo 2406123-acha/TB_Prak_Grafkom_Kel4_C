@@ -1,0 +1,38 @@
+#include <GL/glut.h> 
+void display() 
+{ 
+glClear(GL_COLOR_BUFFER_BIT); 
+glColor3ub(0, 255, 255); 
+glPointSize(1.5); 
+glBegin(GL_LINES); 
+//glBegin(GL_LINE_STRIP); 
+//glBegin(GL_LINE_LOOP); 
+for (float x = -1.5f; x <= 1.5f; x+= 0.01f) 
+{ 
+float y = 0.8f * (x * x); 
+glVertex2f(x, y - 0.5); 
+} 
+glEnd(); 
+int main(int argc, char** argv)  
+
+
+glColor3ub(200, 200, 200); 
+glBegin(GL_LINES); 
+glVertex2f(-2.0f, 0.0f); 
+glVertex2f( 2.0f, 0.0f); 
+glVertex2f( 0.0f,-2.0f); 
+glVertex2f( 0.0f, 2.0f); 
+glEnd(); 
+glFlush(); 
+} 
+ glutInit(&argc, argv); 
+ glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB); 
+ glutInitWindowSize(500, 500); 
+ glutInitWindowPosition(100, 100); 
+ glutCreateWindow("2406123 - Aina Anastasya"); 
+ glutDisplayFunc(display); 
+ glClearColor(0.1f, 0.1f, 0.2f, 1.0f); 
+ gluOrtho2D(-1.0, 1.0, -1.0, 1.0); 
+ glutMainLoop(); 
+ return 0; 
+} 
